@@ -1,0 +1,297 @@
+Build a full-stack web application called HackMate, a collaborative online code editor for students and hackathon teams.
+
+Core Idea
+
+HackMate allows users to quickly create or join coding sessions using a short code, collaborate on files, edit code in real time, chat, and preview output instantly. The UI should be minimal, modern, dark-themed, and feel fast and professional.
+
+Frontend Requirements
+Tech Stack
+
+React with TypeScript
+
+Functional components only
+
+Monaco Editor (@monaco-editor/react)
+
+Optional: Framer Motion for transitions
+
+Optional: Canvas / shader / animated gradient background
+
+Fetch-based API calls
+
+Responsive design
+
+Pages & Flow
+1. Home / Join Session Page
+
+Centered layout (vertically + horizontally)
+
+Dark minimal theme (black / dark gray / white)
+
+Smooth animations and hover effects
+
+Inputs:
+
+Session Code
+
+Username
+
+Buttons:
+
+Join Session
+
+Create Session
+
+Animated input behavior:
+
+Subtle pop / glow when focused
+
+Smooth transitions
+
+Error handling:
+
+Invalid session code → clean animated error message
+
+Smooth page transition to editor after joining
+
+2. Editor Page (Main Workspace)
+
+Layout:
+
+Left sidebar → file explorer
+
+Center → Monaco Editor
+
+Bottom → chat panel
+
+Top bar → Run button + session info
+
+File System Features
+
+Default files:
+
+index.html
+
+style.css
+
+script.js
+
+Features:
+
+Click file to open in editor
+
+Active file highlighted
+
+Create new file (modal or input)
+
+Rename file
+
+Delete file
+
+Files stored per session
+
+File content updates reflected instantly in editor
+
+Code Editor
+
+Monaco Editor
+
+Language auto-detected per file type
+
+Dark theme
+
+Smooth focus behavior
+
+Proper padding and typography
+
+Edits update session state
+
+Editor resizes responsively
+
+Run / Preview Feature (IMPORTANT)
+
+“Run” button at top
+
+When clicked:
+
+Combine HTML, CSS, JS into a live preview
+
+Render inside an iframe or preview panel
+
+Preview updates when user clicks Run again
+
+Works like CodePen / JSFiddle
+
+No page reload
+
+Sandbox execution
+
+Preview area styled cleanly
+
+Chat Feature
+
+Chat panel fixed at bottom or right
+
+Messages tied to session
+
+Shows username + message
+
+Input box with smooth focus animation
+
+Auto-scroll on new messages
+
+Minimal, dark UI
+
+Real-time feel (polling or sockets optional)
+
+UI / Design System
+Theme
+
+Dark-first
+
+Colors:
+
+Black / near-black backgrounds
+
+Soft gray surfaces
+
+White text
+
+Subtle accent color for focus/hover
+
+No loud colors
+
+Clean spacing
+
+Rounded corners
+
+Smooth shadows
+
+Animations
+
+Hover transitions
+
+Button press feedback
+
+Page transitions
+
+Input focus glow
+
+Sidebar hover effects
+
+Optional animated background:
+
+Moving gradients
+
+Floating dots
+
+Shader-style subtle motion
+
+Backend Requirements
+Stack
+
+Node.js
+
+Express
+
+cors
+
+express.json()
+
+API Routes
+POST /create-session
+
+Generates 4-digit session code
+
+Creates session object:
+
+{
+  users: [],
+  files: {
+    "index.html": "",
+    "style.css": "",
+    "script.js": ""
+  },
+  chat: []
+}
+
+
+Returns session code
+
+POST /join-session
+
+Input:
+
+{
+  "code": "1234",
+  "username": "user"
+}
+
+
+Behavior:
+
+Validate session exists
+
+Add user to session
+
+Return files + users
+
+POST /update-file
+
+Updates file content in session
+
+POST /create-file
+
+Adds new file to session
+
+POST /chat
+
+Adds message to session chat
+
+GET /session/:code
+
+Returns full session state
+
+Session Handling
+
+In-memory storage only
+
+Multiple users per session
+
+No database
+
+MVP-focused
+
+Clear structure and readable code
+
+UX Goals
+
+Extremely fast joining
+
+Zero clutter
+
+Minimal but premium feeling
+
+Hackathon-ready
+
+Student-friendly
+
+Looks like a real product, not a demo
+
+Final Objective
+
+Create a polished collaborative coding platform called HackMate where students can:
+
+Create or join sessions instantly
+
+Edit code together
+
+Create and manage files
+
+Run code live in-browser
+
+Chat inside the workspace
+
+Enjoy a modern, minimal dark UI with smooth animations
+
+Build both frontend and backend and integrate them cleanly.
